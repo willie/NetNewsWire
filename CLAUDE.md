@@ -83,6 +83,7 @@ Just because unit tests pass doesn’t mean a given bug is fixed. It may not hav
 This is Willie’s fork. `main` is upstream plus his features and builds NNW+ (installed as /Applications/NNW+.app); it never goes upstream.
 
 - Install NNW+ with `./buildscripts/install-nnw-plus.sh` (Release build). Never install a Debug build to /Applications: Debug skips the refresh on launch.
+- Builds are ad-hoc signed; there is no `../SharedXcodeSettings`, so `buildscripts/*build_and_test.sh` fails at signing. Build and test with the signing overrides from `install-nnw-plus.sh` (`CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= CODE_SIGN_ENTITLEMENTS= ENABLE_HARDENED_RUNTIME=NO CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO`; iOS Simulator: `CODE_SIGNING_ALLOWED=NO`).
 - `upstream` = Ranchero-Software/NetNewsWire, `origin` = willie/NetNewsWire.
 - `sidebar-sort-options`: upstream PR #5149 (sort feeds by name, unread count, last update). Only that PR’s commits; never commit NNW+-only work here.
 - `attention-sort`: NNW+ only, not sent upstream: Attention sort (per-feed open/share/star counts in FeedSettings, ported from NetNewsWire Lite 4).
